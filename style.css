@@ -1,0 +1,240 @@
+:root {
+  --ciano: #06b6d4;
+  --laranja: #f97316;
+  --fundo: #070b14;
+  --card: #0f172a;
+  --borda: #1e293b;
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h2 {
+  margin: 44px 0 22px;
+  color: var(--ciano);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.4rem;
+}
+
+.topo {
+  background: linear-gradient(135deg, #091e2c 0%, #171226 50%, #2b1309 100%);
+  border-bottom: 2px solid var(--borda);
+  text-align: center;
+  padding: 44px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.topo h1 {
+  font-size: 2.7rem;
+  letter-spacing: 1px;
+}
+
+.topo p {
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+.ao-vivo {
+  display: inline-block;
+  margin-top: 14px;
+  background: #ef4444;
+  color: white;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  animation: pulsar 1.2s infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(1.08); }
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.numero {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--ciano);
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s;
+}
+
+.numero:hover {
+  transform: translateY(-4px);
+}
+
+.numero.destaque-borda {
+  border-top-color: var(--laranja);
+}
+
+.numero strong {
+  display: block;
+  font-size: 2.8rem;
+  color: var(--laranja);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.numero p {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.linha-graficos {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 28px 20px;
+}
+
+.grafico {
+  text-align: center;
+}
+
+.grafico p {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.pizza {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(var(--laranja) calc(var(--p) * 1%), #1e293b 0);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.15);
+}
+
+.pizza::before {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.pizza span {
+  position: relative;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--texto);
+}
+
+.barras p {
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+.barra {
+  background: #1e293b;
+  border-radius: 8px;
+  height: 30px;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ciano), var(--laranja));
+  text-align: right;
+  padding-right: 12px;
+  line-height: 30px;
+  font-weight: bold;
+  color: white;
+  animation: encher 1.4s ease-out;
+}
+
+@keyframes encher {
+  from { width: 0; }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+th {
+  background: #0b2536;
+  color: var(--ciano);
+  padding: 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--borda);
+}
+
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+  background: #162238;
+}
+
+tbody tr:first-child {
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  margin-top: 48px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--borda);
+}
+
+@media (max-width: 600px) {
+  .topo h1 {
+    font-size: 1.9rem;
+  }
+
+  .linha-graficos {
+    flex-direction: column;
+    align-items: center;
+  }
+}
